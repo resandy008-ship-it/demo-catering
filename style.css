@@ -118,3 +118,123 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"] 
   padding: 10px 12px;
   border: 1.5px solid #e6ecd9;
   border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.min-order-note { font-size: 12px; color: #857c5e; margin-top: 6px; }
+.min-order-note.warn { color: var(--danger); font-weight: 600; }
+
+.total-preview {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--leaf-deep);
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 14px;
+  min-height: 16px;
+}
+
+.summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #e6ecd9; }
+.summary-row:last-child { border-bottom: none; }
+.summary-row.total { font-weight: 700; font-size: 16px; color: var(--leaf-deep); padding-top: 10px; }
+.summary-row .ket { font-size: 11px; color: #857c5e; display: block; }
+
+.price-tag {
+  display: inline-block;
+  background: #fff3d6;
+  color: #8a5a00;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:disabled { background: #cfe0c4; cursor: not-allowed; }
+.btn.secondary { background: #fff; color: var(--leaf); border: 1.5px solid var(--leaf); margin-top: 8px; }
+.btn.wa { background: #25D366; }
+.btn.wa:disabled { background: #bfe9cf; }
+
+.step { display: none; }
+.step.active { display: block; }
+
+.confirm-box { text-align: center; }
+.confirm-icon { font-size: 42px; margin-bottom: 6px; }
+.wa-preview {
+  text-align: left;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  color: var(--ink);
+  margin-top: 10px;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  margin: 18px 0 6px;
+  color: #fff;
+  background: rgba(0,0,0,0.18);
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+.footer-note a { color: #fff; font-weight: 700; }
+
+/* Admin page */
+.admin-wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+.admin-wrap header.brand { color: var(--leaf-deep); }
+body.admin-body { background: var(--cream); }
+
+table.admin-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; font-size: 13px; }
+table.admin-table th, table.admin-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #f1f0e2; }
+table.admin-table th { background: var(--cream); color: var(--leaf-deep); }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.badge.dp { background: #fff3d6; color: #8a5a00; }
+.badge.lunas { background: #e1f3e6; color: var(--ok); }
+
+.btn-mini {
+  border: 1.5px solid var(--leaf);
+  background: #fff;
+  color: var(--leaf);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.empty-note { font-size: 13px; color: #857c5e; font-style: italic; }
+
+/* Daftar kartu transaksi untuk layar sempit (pengganti tabel yang kolomnya terpotong) */
+.tx-cards { display: none; flex-direction: column; gap: 8px; margin-top: 12px; }
+.tx-card { background: var(--cream); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.tx-card-top { display: flex; justify-content: space-between; align-items: center; }
+.tx-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: #fff3d6; color: #8a5a00; }
+.tx-badge.lunas { background: #e1f3e6; color: var(--ok); }
+.tx-card-nilai { font-weight: 700; color: var(--leaf-deep); }
+.tx-card-kode { margin-top: 6px; }
+.tx-card-row { display: flex; justify-content: space-between; color: #857c5e; margin-top: 2px; }
+
+@media (max-width: 600px) {
+  .tx-table-wrap { display: none; }
+  .tx-cards { display: flex; }
+}
