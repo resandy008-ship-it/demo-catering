@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Kita — Catering Online (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN USAHA SEBENARNYA</div>
+
+  <header class="brand">
+    <div class="logo">🍱</div>
+    <div>
+      <h1>Dapur Kita</h1>
+      <span class="tag">Nasi Box &amp; Tumpeng Online</span>
+    </div>
+  </header>
+
+  <div class="progress">
+    <div class="bar on" data-step="1"></div>
+    <div class="bar" data-step="2"></div>
+    <div class="bar" data-step="3"></div>
+    <div class="bar" data-step="4"></div>
+  </div>
+
+  <!-- STEP 1: Katalog -->
+  <section class="step active" id="step1">
+    <div class="card">
+      <h2>Menu Hari Ini</h2>
+      <p class="sub">Pilih paket nasi box atau tumpeng</p>
+      <div id="catalogList"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: Detail, jumlah porsi, tanggal kirim -->
+  <section class="step" id="step2">
+    <div class="card" id="itemDetailCard">
+      <button type="button" class="link-back" id="btnBackCatalog">&larr; Kembali ke menu</button>
+      <div id="itemDetailBox"></div>
+    </div>
+    <div class="card">
+      <h2>Jumlah &amp; Tanggal Kirim</h2>
+      <label class="field" for="inJumlah" id="lblJumlah">Jumlah</label>
+      <input type="number" id="inJumlah" min="1" step="1">
+      <div class="min-order-note" id="minOrderNote"></div>
+      <label class="field" for="inTanggal">Tanggal Kirim</label>
+      <input type="date" id="inTanggal">
+      <div class="total-preview" id="totalPreview"></div>
+    </div>
+    <button class="btn" id="btnStep2Next" disabled>Seterusnya: Ringkasan Pesanan</button>
+  </section>
+
+  <!-- STEP 3: Ringkasan + kontak -->
+  <section class="step" id="step3">
+    <div class="card">
+      <h2>Ringkasan Pesanan</h2>
+      <span class="price-tag">Contoh harga</span>
+      <div id="summaryBox"></div>
+    </div>
+    <div class="card">
+      <h2>Data Pemesan</h2>
+      <label class="field" for="inNama">Nama Pemesan</label>
+      <input type="text" id="inNama" placeholder="Cth: Siti Rahma">
+      <label class="field" for="inTel">No. WhatsApp</label>
+      <input type="tel" id="inTel" placeholder="Cth: 0812-3456-7890">
+      <label class="field" for="inAlamat">Alamat Kirim</label>
+      <input type="text" id="inAlamat" placeholder="Cth: Jl. Mawar No. 12, Bandung">
+    </div>
+    <button class="btn wa" id="btnKirimWA" disabled>Kirim Pesanan ke WhatsApp</button>
+    <button class="btn secondary" id="btnStep3Back">Kembali</button>
+  </section>
+
+  <!-- STEP 4: Konfirmasi -->
+  <section class="step" id="step4">
+    <div class="card confirm-box">
+      <div class="confirm-icon">✅</div>
+      <h2>Pesanan Siap Dikirim</h2>
+      <p class="sub">Simulasi saja. Pada sistem asli, pesan di bawah terkirim langsung ke WhatsApp dapur.</p>
+      <div class="wa-preview" id="waPreview"></div>
+    </div>
+    <button class="btn" id="btnReset">Buat Pesanan Baru</button>
+  </section>
+
+  <div class="footer-note" id="footNote">
+    Demo &middot; <a href="admin.html">Lihat Panel Admin &rarr;</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
