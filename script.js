@@ -118,3 +118,69 @@
 
   function buildWaMessage() {
     const menu = state.menu;
+    const total = state.jumlah * menu.harga;
+    const nama = document.getElementById("inNama").value.trim();
+    const tel = document.getElementById("inTel").value.trim();
+    const alamat = document.getElementById("inAlamat").value.trim();
+
+    return (
+      "Halo Dapur Kita, saya mau pesan catering:\n" +
+      "Menu: " + menu.nama + "\n" +
+      "Jumlah: " + state.jumlah + " " + menu.satuan + "\n" +
+      "Tanggal kirim: " + fmtTanggal(state.tanggal) + "\n" +
+      "Total pesanan: " + rupiah(total) + "\n" +
+      "Nama: " + nama + "\n" +
+      "No. HP: " + tel + "\n" +
+      "Alamat kirim: " + alamat + "\n" +
+      "(Pesan contoh dari demo, bukan pesanan sungguhan)"
+    );
+  }
+
+  // ---------- Events ----------
+  document.getElementById("btnBackCatalog").addEventListener("click", () => goStep(1));
+  document.getElementById("btnStep2Next").addEventListener("click", () => {
+    renderSummary();
+    goStep(3);
+  });
+  document.getElementById("btnStep3Back").addEventListener("click", () => goStep(2));
+
+  function checkContact() {
+    const nama = document.getElementById("inNama").value.trim();
+    const tel = document.getElementById("inTel").value.trim();
+    const alamat = document.getElementById("inAlamat").value.trim();
+    document.getElementById("btnKirimWA").disabled = !(nama && tel && alamat);
+  }
+  document.getElementById("inNama").addEventListener("input", checkContact);
+  document.getElementById("inTel").addEventListener("input", checkContact);
+  document.getElementById("inAlamat").addEventListener("input", checkContact);
+
+  document.getElementById("btnKirimWA").addEventListener("click", () => {
+    const msg = buildWaMessage();
+    const url = "https://wa.me/" + NOMOR_WA_TOKO + "?text=" + encodeURIComponent(msg);
+    document.getElementById("waPreview").textContent = msg;
+    const linkNote = document.createElement("a");
+    linkNote.href = url;
+    linkNote.target = "_blank";
+    linkNote.rel = "noopener";
+    linkNote.className = "btn wa";
+    linkNote.style.marginTop = "12px";
+    linkNote.textContent = "Buka di WhatsApp";
+    const box = document.getElementById("step4").querySelector(".confirm-box");
+    const old = box.querySelector("a.btn.wa");
+    if (old) old.remove();
+    box.appendChild(linkNote);
+    goStep(4);
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    state.menu = null;
+    state.jumlah = 0;
+    state.tanggal = null;
+    document.getElementById("inNama").value = "";
+    document.getElementById("inTel").value = "";
+    document.getElementById("inAlamat").value = "";
+    goStep(1);
+  });
+
+  renderCatalog();
+})();
