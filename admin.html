@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin — Dapur Kita (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+<div class="admin-wrap">
+  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN USAHA SEBENARNYA</div>
+  <header class="brand">
+    <div class="logo">🍱</div>
+    <div>
+      <h1>Dapur Kita</h1>
+      <span class="tag">Panel Admin (ringkas)</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Rekap Pesanan per Tanggal Kirim</h2>
+    <p class="sub" id="totalInfo"></p>
+    <div id="rekapByDate"></div>
+  </div>
+
+  <a class="btn secondary" href="index.html" style="text-align:center;display:block;">&larr; Kembali ke Halaman Pesan</a>
+</div>
+
+<div class="modal-overlay" id="invoiceOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="btnCloseInvoice">&times;</button>
+    <h2>Invoice</h2>
+    <span class="price-tag">Siap kirim via WhatsApp</span>
+    <pre class="invoice-text" id="invoiceText"></pre>
+    <a class="btn wa" id="btnKirimInvoiceWA" href="#" target="_blank" rel="noopener">Kirim Invoice ke WhatsApp</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
